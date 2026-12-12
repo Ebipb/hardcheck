@@ -1,0 +1,37 @@
+# Common legitimate SUID/SGID binaries (matched by basename).
+# Add any distribution-specific entries you trust. Files found with the
+# SUID/SGID bit set whose basename is NOT listed here are flagged as BAD.
+passwd
+su
+sudo
+chsh
+chfn
+gpasswd
+newgrp
+mount
+umount
+pkexec
+chage
+crontab
+expiry
+wall
+write
+fusermount
+fusermount3
+unix_chkpwd
+mount.nfs
+mount.cifs
+Xorg
+dbus-daemon-launch-helper
+ssh-keysign
+ping
+ping6
+chrome-sandbox
+Xorg.wrap
+qemu-bridge-helper
+mount.ecryptfs_private
+ksu
+fusermount-glusterfs
+mail-dotlock
+utempter
+xf86-video-intel-backlight-helper

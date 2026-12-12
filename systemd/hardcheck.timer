@@ -1,0 +1,9 @@
+[Unit]
+Description=Run hardcheck security audit weekly
+
+[Timer]
+OnCalendar=weekly
+Persistent=true
+
+[Install]
+WantedBy=timers.target

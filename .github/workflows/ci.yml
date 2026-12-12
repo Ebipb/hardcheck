@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    name: Test (Ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install shellcheck (optional)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq shellcheck || true
+
+      - name: Bash syntax checks
+        run: |
+          for f in hardcheck.sh report.sh lib/*.sh tests/*.sh; do
+            bash -n "$f" || { echo "syntax FAIL: $f"; exit 1; }
+          done
+          echo "All shell files pass bash -n"
+
+      - name: ShellCheck (if available)
+        run: |
+          if command -v shellcheck >/dev/null 2>&1; then
+            shellcheck hardcheck.sh report.sh lib/*.sh
+          else
+            echo "shellcheck not available; skipping"
+          fi
+
+      - name: Run test suite
+        run: |
+          ./tests/run_tests.sh
+
+      - name: Validate JSON output (system audit)
+        run: |
+          ./hardcheck.sh system --json --yes > /tmp/hardcheck.json || true
+          python3 -m json.tool /tmp/hardcheck.json > /dev/null
+
+      - name: Validate CSV output (system audit)
+        run: |
+          ./hardcheck.sh system --csv --yes > /tmp/hardcheck.csv || true
+          head -1 /tmp/hardcheck.csv

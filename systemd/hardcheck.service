@@ -1,0 +1,15 @@
+[Unit]
+Description=hardcheck network & system security audit
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Adjust the path to match your install location. --yes is required because
+# systemd jobs are non-interactive; --rotate keeps the log directory tidy.
+ExecStart=/opt/hardcheck/hardcheck.sh --all --yes --html --rotate
+# Uncomment to send results to syslog when warnings/failures are found:
+# ExecStart=/opt/hardcheck/hardcheck.sh --all --yes --html --rotate --notify syslog
+
+[Install]
+WantedBy=multi-user.target

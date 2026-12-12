@@ -1,0 +1,31 @@
+# Runtime logs and generated reports
+hardcheck_*.log
+hardcheck_*.html
+hardcheck_*.json
+
+# Local runtime data (device history, known devices, baselines)
+output/
+*.baseline
+
+# Test artifacts
+tests/mocks/
+output/.testlock*
+
+# Backup and temporary files
+*~
+*.bak
+*.swp
+*.swo
+*.orig
+*.rej
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Crush agent session data (never commit)
+.crush/
+
+# User-edited local configuration (keep the template in config/)
+config/hardcheck.conf.local
